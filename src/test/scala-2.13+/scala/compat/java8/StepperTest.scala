@@ -277,12 +277,12 @@ class StepperTest {
   def foreaching(): Unit = {
     sources.foreach{ case (i,s) =>
       val clq = new java.util.concurrent.ConcurrentLinkedQueue[String]
-      s.foreach( clq add _.toString )
+      s.foreach( x => clq.add(x.toString) )
       assertEquals((0 until i).map(_.toString).toSet, Iterator.continually(if (!clq.isEmpty) Some(clq.poll) else None).takeWhile(_.isDefined).toSet.flatten)
     }
     sources.foreach{ case (i,s) =>
       val clq = new java.util.concurrent.ConcurrentLinkedQueue[String]
-      subs(())(s)(_.foreach( clq add _.toString ), (_, _) => ())
+      subs(())(s)(_.foreach( x => clq.add(x.toString) ), (_, _) => ())
       assertEquals((0 until i).map(_.toString).toSet, Iterator.continually(if (!clq.isEmpty) Some(clq.poll) else None).takeWhile(_.isDefined).toSet.flatten)
     }
   }

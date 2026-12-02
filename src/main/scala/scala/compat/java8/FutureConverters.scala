@@ -90,7 +90,7 @@ object FutureConverters {
       case cf: CF[T] => cf.wrapped
       case _ =>
         val p = new P[T](cs)
-        cs whenComplete p
+        cs.whenComplete(p)
         p.future
     }
   }
