@@ -50,7 +50,7 @@ class StreamConvertersTest {
       assertEq(vecO, accO.iterator.toVector, s"stream $n to vector via iterator in parallel")
       assertEq(vecO, accO.toList.toVector, s"stream $n to vector via list in parallel")
       assert((0 until accO.size.toInt).forall(i => vecO(i) == accO(i)), s"stream $n indexed via accumulator")
-      assert(accO.isInstanceOf[scala.compat.java8.collectionImpl.Accumulator[_]], s"stream $n to generic accumulator")
+      assert(accO.isInstanceOf[scala.compat.java8.collectionImpl.Accumulator[?]], s"stream $n to generic accumulator")
 
       for (boxless <- Seq(false, true)) {
         val sbox = (if (boxless) "" else "(boxed)")

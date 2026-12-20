@@ -65,7 +65,7 @@ class MappingStepper[@specialized (Double, Int, Long) A, @specialized(Double, In
 
   override def estimateSize: Long = underlying.estimateSize
 
-  override def javaIterator[C >: B]: util.Iterator[_] = new util.Iterator[B] {
+  override def javaIterator[C >: B]: util.Iterator[?] = new util.Iterator[B] {
     override def hasNext: Boolean = underlying.hasStep
     override def next(): B = mapping(underlying.nextStep())
   }
@@ -74,13 +74,13 @@ class MappingStepper[@specialized (Double, Int, Long) A, @specialized(Double, In
     if (undersub == null) null
     else new MappingStepper(undersub, mapping)
   }
-  def spliterator[C >: B]: Spliterator[_] = new MappingSpliterator[A, B](underlying.spliterator.asInstanceOf[Spliterator[A]], mapping)
+  def spliterator[C >: B]: Spliterator[?] = new MappingSpliterator[A, B](underlying.spliterator.asInstanceOf[Spliterator[A]], mapping)
 }
 
 class MappingSpliterator[A, B](private val underlying: Spliterator[A], mapping: A => B) extends Spliterator[B] {
   def characteristics = underlying.characteristics
   def estimateSize() = underlying.estimateSize()
-  def tryAdvance(f: java.util.function.Consumer[_ >: B]): Boolean = underlying.tryAdvance(new java.util.function.Consumer[A]{ def accept(a: A): Unit = { f.accept(mapping(a)) } })
+  def tryAdvance(f: java.util.function.Consumer[? >: B]): Boolean = underlying.tryAdvance(new java.util.function.Consumer[A]{ def accept(a: A): Unit = { f.accept(mapping(a)) } })
   def trySplit(): Spliterator[B] = {
     val undersplit = underlying.trySplit()
     if (undersplit == null) null
@@ -90,7 +90,7 @@ class MappingSpliterator[A, B](private val underlying: Spliterator[A], mapping: 
 class IntToGenericSpliterator[A](private val underlying: Spliterator.OfInt, mapping: Int => A) extends Spliterator[A] {
   def characteristics = underlying.characteristics
   def estimateSize() = underlying.estimateSize()
-  def tryAdvance(f: java.util.function.Consumer[_ >: A]): Boolean = underlying.tryAdvance(new java.util.function.IntConsumer{ def accept(a: Int): Unit = { f.accept(mapping(a)) } })
+  def tryAdvance(f: java.util.function.Consumer[? >: A]): Boolean = underlying.tryAdvance(new java.util.function.IntConsumer{ def accept(a: Int): Unit = { f.accept(mapping(a)) } })
   def trySplit(): Spliterator[A] = {
     val undersplit = underlying.trySplit()
     if (undersplit == null) null

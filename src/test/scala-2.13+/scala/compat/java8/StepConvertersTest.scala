@@ -38,43 +38,43 @@ class StepConvertersTest {
   }
 
   def _eh_[X](x: => X)(implicit correctSpec: SpecCheck): Unit = { 
-    assertTrue(x.isInstanceOf[Stepper[_]])
+    assertTrue(x.isInstanceOf[Stepper[?]])
     correctSpec.assert(x)
   }
 
   def IFFY[X](x: => X)(implicit correctSpec: SpecCheck): Unit = {
-    assertTrue(x.isInstanceOf[Stepper[_]])
+    assertTrue(x.isInstanceOf[Stepper[?]])
     correctSpec.assert(x)
     assertTrue(isAcc(x))
   }
 
   def Okay[X](x: => X)(implicit correctSpec: SpecCheck): Unit = {
-    assertTrue(x.isInstanceOf[Stepper[_]])
+    assertTrue(x.isInstanceOf[Stepper[?]])
     correctSpec.assert(x)
     assertTrue(!isAcc(x))
   }
 
   def Fine[X](x: => X)(implicit correctSpec: SpecCheck): Unit = {
-    assertTrue(x.isInstanceOf[Stepper[_]])
+    assertTrue(x.isInstanceOf[Stepper[?]])
     correctSpec.assert(x)
     assertTrue(!isAcc(x))
   }
 
   def good[X](x: => X)(implicit correctSpec: SpecCheck): Unit = {
-    assertTrue(x.isInstanceOf[Stepper[_]])
+    assertTrue(x.isInstanceOf[Stepper[?]])
     correctSpec.assert(x)
     assertTrue(!isAcc(x))
   }
 
   def Tell[X](x: => X)(implicit correctSpec: SpecCheck): Unit = {
     println(x.getClass.getName + " -> " + isAcc(x))
-    assertTrue(x.isInstanceOf[Stepper[_]])
+    assertTrue(x.isInstanceOf[Stepper[?]])
     correctSpec.assert(x)
   }
 
   @Test
   def comprehensivelyGeneric(): Unit = {
-    implicit val spec = SpecCheck(_.isInstanceOf[AnyStepper[_]])
+    implicit val spec = SpecCheck(_.isInstanceOf[AnyStepper[?]])
 
     // Collection section
     Okay( co.Iterator[String]("salmon").buffered.stepper )

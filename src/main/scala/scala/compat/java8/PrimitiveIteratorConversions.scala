@@ -53,7 +53,7 @@ object PrimitiveIteratorConverters {
         override def next() = it.next().asInstanceOf[java.lang.Double]
         def nextDouble() = it.next()
         override def remove(): Unit = { throw new UnsupportedOperationException("remove on scala.collection.Iterator") }
-        override def forEachRemaining(c: java.util.function.Consumer[_ >: java.lang.Double]): Unit = {
+        override def forEachRemaining(c: java.util.function.Consumer[? >: java.lang.Double]): Unit = {
           while (it.hasNext) c.accept(it.next())
         }
         override def forEachRemaining(c: java.util.function.DoubleConsumer): Unit = {
@@ -75,7 +75,7 @@ object PrimitiveIteratorConverters {
         override def next() = it.next().asInstanceOf[java.lang.Integer]
         def nextInt() = it.next()
         override def remove(): Unit = { throw new UnsupportedOperationException("remove on scala.collection.Iterator") }
-        override def forEachRemaining(c: java.util.function.Consumer[_ >: java.lang.Integer]): Unit = {
+        override def forEachRemaining(c: java.util.function.Consumer[? >: java.lang.Integer]): Unit = {
           while (it.hasNext) c.accept(it.next())
         }
         override def forEachRemaining(c: java.util.function.IntConsumer): Unit = {
@@ -97,7 +97,7 @@ object PrimitiveIteratorConverters {
         override def next() = it.next().asInstanceOf[java.lang.Long]
         def nextLong() = it.next()
         override def remove(): Unit = { throw new UnsupportedOperationException("remove on scala.collection.Iterator") }
-        override def forEachRemaining(c: java.util.function.Consumer[_ >: java.lang.Long]): Unit = {
+        override def forEachRemaining(c: java.util.function.Consumer[? >: java.lang.Long]): Unit = {
           while (it.hasNext) c.accept(it.next())
         }
         override def forEachRemaining(c: java.util.function.LongConsumer): Unit = {
